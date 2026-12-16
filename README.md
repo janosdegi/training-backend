@@ -25,6 +25,12 @@ mvn clean package -DskipTests && docker compose build --no-cache && docker compo
 ## Docker
 ```bash
 docker compose logs --tail=100 api-gateway
+
+# Ellenőrizzük a tárhelyhasználatot
+docker system df
+
+# Töröljük a nem használt build cache-t
+docker builder prune -a
 ```
 #### Dockerfile:
 Single-stage build

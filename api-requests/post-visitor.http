@@ -1,0 +1,9 @@
+### POST visitor
+POST http://localhost:8080/api/v1/visitors
+Content-Type: application/json
+
+{
+"firstName":"John",
+"lastName":"Cowey",
+"dateOfBirth":"1976-03-02"
+}

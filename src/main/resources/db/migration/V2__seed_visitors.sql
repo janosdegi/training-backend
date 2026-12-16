@@ -1,0 +1,70 @@
+
+INSERT INTO visitors (
+    visitor_number,
+    first_name,
+    last_name,
+    date_of_birth,
+    created_at
+)
+SELECT
+    'VISITOR-' || gen_random_uuid(),
+    first_name,
+    last_name,
+    date_of_birth::DATE,
+        NOW()
+FROM (VALUES
+          ('John',       'Smith',       '1976-03-02'),
+          ('Emma',       'Wilson',      '1985-07-14'),
+          ('Michael',    'Brown',       '1990-11-23'),
+          ('Sophia',     'Taylor',      '1988-01-19'),
+          ('James',      'Anderson',    '1972-06-08'),
+          ('Olivia',     'Thomas',      '1995-09-12'),
+          ('William',    'Jackson',     '1982-04-25'),
+          ('Isabella',   'White',       '1998-12-03'),
+          ('David',      'Harris',      '1969-08-17'),
+          ('Charlotte',  'Martin',      '1993-02-28'),
+
+          ('Thomas',     'Müller',      '1978-05-11'),
+          ('Anna',       'Schmidt',     '1987-10-22'),
+          ('Stefan',     'Schneider',   '1981-03-15'),
+          ('Julia',      'Fischer',     '1992-06-30'),
+          ('Markus',     'Weber',       '1975-09-05'),
+          ('Laura',      'Meyer',       '1996-11-18'),
+          ('Andreas',    'Wagner',      '1984-01-07'),
+          ('Sarah',      'Becker',      '1991-04-13'),
+          ('Christian',  'Hoffmann',    '1979-07-26'),
+          ('Lisa',       'Schulz',      '1999-08-09'),
+
+          ('Peter',      'Bauer',       '1965-12-21'),
+          ('Maria',      'Huber',       '1973-02-16'),
+          ('Daniel',     'Gruber',      '1989-05-03'),
+          ('Katharina',  'Steiner',     '1994-10-29'),
+          ('Martin',     'Pichler',     '1980-06-14'),
+          ('Sandra',     'Moser',       '1986-03-08'),
+          ('Alexander',  'Leitner',     '1997-09-24'),
+          ('Eva',        'Mayr',        '1977-11-11'),
+          ('Robert',     'Hofer',       '1968-04-19'),
+          ('Nina',       'Berger',      '2001-07-02'),
+
+          ('Adam',       'Kovacs',      '1983-08-15'),
+          ('Peter',      'Nagy',        '1990-12-07'),
+          ('Daniel',     'Toth',        '1995-01-27'),
+          ('Anna',       'Szabo',       '1998-06-18'),
+          ('David',      'Horvath',     '1987-03-23'),
+          ('Julia',      'Varga',       '1993-05-09'),
+          ('Thomas',     'Novak',       '1974-10-12'),
+          ('Martin',     'Svoboda',     '1982-02-04'),
+          ('Eva',        'Novotna',     '1991-07-31'),
+          ('Robert',     'Dvorak',      '1967-09-16'),
+
+          ('John',       'Brown',       '1986-11-02'),
+          ('Emma',       'Smith',       '2000-04-21'),
+          ('Michael',    'Wilson',      '1971-06-13'),
+          ('Anna',       'Müller',      '1997-08-25'),
+          ('Stefan',     'Bauer',       '1985-12-19'),
+          ('Laura',      'Schmidt',     '2002-03-10'),
+          ('Peter',      'Weber',       '1976-05-28'),
+          ('Sarah',      'Fischer',     '1994-09-07'),
+          ('Daniel',     'Huber',       '1988-10-16'),
+          ('Julia',      'Gruber',      '1996-01-22')
+     ) AS seed(first_name, last_name, date_of_birth);
